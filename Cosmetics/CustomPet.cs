@@ -28,9 +28,10 @@ namespace FungleAPI.Cosmetics
 
             PetData data = Data.SafeCast<PetData>();
 
-            Data.ProductId = GetProductId("skin");
+            Data.ProductId = GetProductId("pet");
 
-            PetBehaviour petBehaviour = __createPet();
+            PetBehaviour petBehaviour = __createPet().DontDestroy();
+            petBehaviour.data = data;
 
             SetPreview(__previewSprite());
 

@@ -1,8 +1,11 @@
 ﻿
+using FungleAPI.Api;
+using FungleAPI.Cosmetics.Colors;
 using FungleAPI.Event;
+using FungleAPI.Event.Api;
 using FungleAPI.Event.BelpInEx;
 using FungleAPI.PluginLoading;
-using FungleAPI.Cosmetics.Colors;
+using FungleAPI.Utilities;
 using HarmonyLib;
 using Innersloth.Assets;
 using System;
@@ -12,8 +15,6 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using FungleAPI.Event.Api;
-using FungleAPI.Api;
 
 namespace FungleAPI.Cosmetics
 {
@@ -40,7 +41,7 @@ namespace FungleAPI.Cosmetics
 
         public static AssetReference Register(UnityEngine.Object @object, string id)
         {
-            Assets.Add(id, @object);
+            Assets.Add(id, @object.Is(out Component component) ? component.gameObject : @object);
             return new AssetReference(id);
         }
 
