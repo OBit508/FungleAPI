@@ -22,9 +22,9 @@ namespace FungleAPI.Cosmetics
         public override CosmeticData CreateData() => ScriptableObject.CreateInstance<PetData>().DontUnload();
         public override void Initialize()
         {
-            base.Initialize();
-
             if (Data != null) return;
+
+            base.Initialize();
 
             PetData data = Data.SafeCast<PetData>();
 

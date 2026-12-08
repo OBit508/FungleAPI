@@ -153,7 +153,7 @@ namespace FungleAPI.Hud
                    Button.graphic != null &&
                    Button.graphic.enabled &&
                    CanUse() &&
-                   Timer <= 0f &&
+                   (Transformed ? TransformTimer > 0 : Timer <= 0f) &&
                    (!LimitedUses || UsesLeft > 0);
         }
         public virtual void SetCooldown(float cooldown)

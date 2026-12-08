@@ -19,7 +19,7 @@ namespace FungleAPI.Base.Buttons
         /// <summary>
         /// Returns the local player's role
         /// </summary>
-        public RoleBehaviour Role => GetRole();
+        public TRole Role => GetRole();
         public override bool Active => Player.Data.RoleType == CustomRoleManager.GetRoleType<TRole>();
         private TRole __role;
         private TRole GetRole()

@@ -117,19 +117,25 @@ namespace FungleAPI.GameOptions.Options
             }
         }
         public ModdedEnumOption(string optionName, TEnum defaultValue, Dictionary<TEnum, string> valuesNames)
-            :this(TranslationManager.GetStringName(optionName), defaultValue, new Dictionary<TEnum, StringNames>())
         {
-            Values.Clear();
-
+            DefaultValue = valuesNames.Keys.GetIndex(defaultValue);
+            Data = ScriptableObject.CreateInstance<StringGameSetting>().DontUnload();
             StringGameSetting stringGameSetting = (StringGameSetting)Data;
+            stringGameSetting.Type = OptionTypes.String;
+            stringGameSetting.Title = TranslationManager.GetStringName(optionName);
 
-            stringGameSetting.Values = new StringNames[valuesNames.Count];
+            List<StringNames> stringNames = new List<StringNames>();
+            foreach (string str in valuesNames.Values)
+            {
+                stringNames.Add(TranslationManager.GetStringName(str));
+            }
+            stringGameSetting.Values = stringNames.ToArray();
 
             int i = 0;
-            foreach (KeyValuePair<TEnum, string> pair in valuesNames)
+            foreach (TEnum @enum in valuesNames.Keys)
             {
-                Values.Add(i, pair.Key);
-                stringGameSetting.Values[i] = TranslationManager.GetStringName(pair.Value);
+                Values.Add(i, @enum);
+                i++;
             }
         }
         public static implicit operator TEnum(ModdedEnumOption<TEnum> moddedEnumOption)
